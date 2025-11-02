@@ -1,0 +1,127 @@
+/* 🌈 GENERAL LAYOUT */
+body {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #6dd5fa, #2980b9);
+  color: white;
+  margin: 0;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* 🧢 TITLE */
+.title {
+  margin-bottom: 25px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+/* 💙 FIXED STITCH CONTAINER */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* FIXED SIZE area biar GIF beda ukuran gak goyang */
+  width: clamp(240px, 45vw, 320px);
+  height: clamp(240px, 45vw, 320px);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 🩵 STITCH IMAGE */
+.container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* biar gak distorsi tapi pas di frame */
+  object-position: center;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.container img:active {
+  transform: scale(0.96);
+}
+
+/* 🎲 DICE BUTTON */
+.dice-container {
+  margin-top: 25px;
+}
+
+.dice {
+  width: clamp(80px, 20vw, 130px);
+  height: clamp(80px, 20vw, 130px);
+  background-color: white;
+  color: #333;
+  font-size: clamp(2.5rem, 7vw, 3rem);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dice:active {
+  transform: scale(0.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.dice.spin {
+  animation: spinDice 0.15s linear infinite;
+}
+
+@keyframes spinDice {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 💬 MESSAGE CARD */
+.card {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 15px;
+  padding: 18px 30px;
+  margin-top: 25px;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 MOBILE OPTIMIZATION */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .container {
+    width: 85vw;
+    height: 85vw;
+  }
+
+  .dice {
+    width: 90px;
+    height: 90px;
+    font-size: 2.5rem;
+  }
+
+  .card {
+    margin-top: 20px;
+    text-align: center;
+  }
+}
